@@ -376,7 +376,17 @@ docker exec -it kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhos
 
 Open 👉 **http://localhost:8080/nifi**
 
-> ⚠️ **A fresh clone does not create the NiFi flow automatically.** Import the flow file (see `nifi-flow/`) or rebuild it, then start the processors.
+> ⚠️ **A fresh clone does not create the NiFi flow automatically.** Import `nifi-flow/nifi_flow_template.xml` from the NiFi UI, then start the processors.
+
+**📥 Import the flow:**
+
+1. On the **Operate** panel (left side), click **Upload Template** and choose `nifi-flow/nifi_flow_template.xml`
+2. Drag the **Template** icon from the top toolbar onto the canvas
+3. Select the uploaded template and click **Add**
+4. Check the settings below and enable any required controller services
+5. Select all processors (`Ctrl+A`) and click **Start**
+
+> 📝 XML templates work in NiFi **1.x** only. NiFi 2.x removed them and needs a JSON flow definition instead.
 
 | ⚙️ Setting | 🎯 Value |
 |---|---|
@@ -433,6 +443,8 @@ Then open 👉 **http://localhost:8501**
 
 ### 🥩 A) Test NiFi (raw → clean)
 
+> ⚠️ **Use a new `event_id` every time you test** (`evt-3`, `evt-4`, ...), because it must be unique.
+
 Send a test order to the raw topic:
 
 ```powershell
@@ -470,8 +482,6 @@ docker exec -it postgres psql -U postgres -d kitchen_db -c "\d kitchen_order_eve
 Make sure both tables exist and `event_id` has a unique constraint.
 
 📈 Count went up? **Spark read and wrote successfully.** 🏆
-
-> 💡 Testing again? Use a new `event_id`, because it must be unique.
 
 ---
 
