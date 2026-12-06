@@ -251,7 +251,10 @@ restaurant-kitchen-monitoring/
 ├── 📁 dashboard/
 │   ├── 🐍 app.py
 │   └── 📄 requirements.txt
+├── 📁 sql/
+│   └── 🗄️ 03_dashboard_views.sql
 ├── 🐳 docker-compose.yaml
+├── 🐳 docker-compose.dashboard.yaml
 ├── 📘 README.md
 └── 🙈 .gitignore
 ```
@@ -264,9 +267,9 @@ restaurant-kitchen-monitoring/
 
 ### 🔥 *From fresh clone to hot data, step by step* 🔥
 
-| 1️⃣ | 2️⃣ | 3️⃣ | 4️⃣ | 5️⃣ | 6️⃣ |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| 📥 Clone | 🐳 Start | 📨 Topics | 🧠 NiFi | ⚡ Spark | ✅ Test |
+| 1️⃣ | 2️⃣ | 3️⃣ | 4️⃣ | 5️⃣ | 6️⃣ | 7️⃣ | 8️⃣ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| 📥 Clone | 🐳 Start | 📨 Topics | 🧠 NiFi | ⚡ Spark | 📺 Dashboard | ✅ Test | 🍔 Producer |
 
 </div>
 
@@ -281,8 +284,8 @@ restaurant-kitchen-monitoring/
 | 🐳 Docker Desktop | Must be **running** |
 | 🔧 Git | To clone the project |
 | 🐍 Python 3.10+ | Only needed for the producer and dashboard |
-| 🌐 Internet | Spark downloads JARs on the first run |
-| 🔌 Free ports | `5432` `7077` `8080` `8081` `9092` |
+| 🌐 Internet | First run downloads Docker images and Spark JARs |
+| 🔌 Free ports | `5432` `7077` `8080` `8081` `8501` `9092` |
 
 ---
 
@@ -404,7 +407,29 @@ docker compose exec spark-master /opt/spark/bin/spark-submit --master spark://sp
 
 ---
 
-## ✅ Step 6 — Taste Test
+## 📺 Step 6 — Open the Serving Counter (Dashboard)
+
+```powershell
+docker compose -f docker-compose.yaml -f docker-compose.dashboard.yaml up -d
+```
+
+⏳ The first build can take a few minutes. This is normal.
+
+```powershell
+docker compose ps
+```
+
+Apply the SQL views:
+
+```powershell
+Get-Content .\sql\03_dashboard_views.sql | docker exec -i postgres psql -U postgres -d kitchen_db
+```
+
+Then open 👉 **http://localhost:8501**
+
+---
+
+## ✅ Step 7 — Taste Test
 
 ### 🥩 A) Test NiFi (raw → clean)
 
@@ -434,13 +459,23 @@ If you see `evt-1`, NiFi works 🎉 (a timeout message after 10 seconds of silen
 docker exec -it postgres psql -U postgres -d kitchen_db -c "SELECT COUNT(*) FROM kitchen_order_events;"
 ```
 
+Inspect the tables:
+
+```powershell
+docker exec -it postgres psql -U postgres -d kitchen_db -c "\dt"
+docker exec -it postgres psql -U postgres -d kitchen_db -c "\d kitchen_order_events"
+docker exec -it postgres psql -U postgres -d kitchen_db -c "\d kitchen_order_events_staging"
+```
+
+Make sure both tables exist and `event_id` has a unique constraint.
+
 📈 Count went up? **Spark read and wrote successfully.** 🏆
 
 > 💡 Testing again? Use a new `event_id`, because it must be unique.
 
 ---
 
-## 🍔 Step 7 — Run the Producer (Real Data)
+## 🍔 Step 8 — Run the Producer (Real Data)
 
 ```powershell
 cd producer
@@ -457,6 +492,7 @@ cd ..
 |---|---|
 | 🧠 NiFi UI | http://localhost:8080/nifi |
 | ⚡ Spark UI | http://localhost:8081 |
+| 📺 Dashboard | http://localhost:8501 |
 | 📨 Kafka (from your machine) | `localhost:9092` |
 | 📨 Kafka (inside Docker) | `kafka:29092` |
 | 🗄️ PostgreSQL | `localhost:5432` (database `kitchen_db`) |
