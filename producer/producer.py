@@ -59,8 +59,12 @@ def serialize_event(row):
         if isinstance(value, pd.Timestamp):
             event[key] = str(value)
 
-    return json.dumps(event)
+    # Add snake_case fields expected by NiFi
+    event["order_id"] = event.get("Order ID")
+    event["restaurant_id"] = event.get("Restaurant ID")
+    event["restaurant_name"] = event.get("Restaurant name")
 
+    return json.dumps(event)
 
 # ==========================================
 # 5. Connect to Kafka
