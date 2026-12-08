@@ -1,0 +1,119 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "1 - Start Docker Containers",
+      "type": "shell",
+      "command": "docker",
+      "args": [
+        "compose",
+        "up",
+        "-d"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "2 - Create Kafka Topics",
+      "type": "shell",
+      "command": "docker",
+      "args": [
+        "exec",
+        "kafka",
+        "bash",
+        "-c",
+        "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --if-not-exists --topic kitchen-orders-raw --partitions 1 --replication-factor 1 && /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --if-not-exists --topic kitchen-orders-clean --partitions 1 --replication-factor 1 && /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --if-not-exists --topic kitchen-alerts --partitions 1 --replication-factor 1"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "3 - Start Spark Streaming",
+      "type": "shell",
+      "command": "docker",
+      "args": [
+        "compose",
+        "exec",
+        "spark-master",
+        "/opt/spark/bin/spark-submit",
+        "--master",
+        "spark://spark-master:7077",
+        "--conf",
+        "spark.jars.ivy=/tmp/.ivy2",
+        "--packages",
+        "org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1,org.postgresql:postgresql:42.7.3",
+        "/opt/spark-job/kitchen_streaming.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "4 - Start Dashboard & Apply SQL Views",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-Command",
+        "docker compose -f docker-compose.yaml -f docker-compose.dashboard.yaml up -d; Get-Content .\\sql\\03_dashboard_views.sql | docker exec -i postgres psql -U postgres -d kitchen_db"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "5 - Run Producer",
+      "type": "shell",
+      "command": "${workspaceFolder}\\venv\\Scripts\\python.exe",
+      "args": [
+        "producer/producer.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "6 - Check Database",
+      "type": "shell",
+      "command": "docker",
+      "args": [
+        "exec",
+        "postgres",
+        "psql",
+        "-U",
+        "postgres",
+        "-d",
+        "kitchen_db",
+        "-c",
+        "SELECT COUNT(*) FROM kitchen_order_events;"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "7 - Stop All Containers",
+      "type": "shell",
+      "command": "docker",
+      "args": [
+        "compose",
+        "-f",
+        "docker-compose.yaml",
+        "-f",
+        "docker-compose.dashboard.yaml",
+        "down"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
