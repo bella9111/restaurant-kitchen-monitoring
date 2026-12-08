@@ -69,7 +69,7 @@
     {
       "label": "5 - Run Producer",
       "type": "shell",
-      "command": "${workspaceFolder}\\venv\\Scripts\\python.exe",
+      "command": "python",
       "args": [
         "producer/producer.py"
       ],
