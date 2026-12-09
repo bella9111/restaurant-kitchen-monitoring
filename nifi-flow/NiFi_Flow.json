@@ -1,0 +1,1379 @@
+{
+    "flowContents": {
+        "identifier": "dba92861-ddff-3509-a3a1-6c47ec3d126e",
+        "instanceIdentifier": "f06ee470-9f17-566f-acbe-e938112d46d9",
+        "name": "Kitchen ETL",
+        "comments": "",
+        "position": {
+            "x": 0.0,
+            "y": 0.0
+        },
+        "processGroups": [],
+        "remoteProcessGroups": [],
+        "processors": [
+            {
+                "identifier": "55122e91-f00b-3cf9-8953-4eb14eddb5e3",
+                "instanceIdentifier": "8fadb21d-4a1d-5297-9449-6843eaee4856",
+                "name": "ConsumeKafka_2_6",
+                "comments": "",
+                "position": {
+                    "x": -264.0,
+                    "y": -216.0
+                },
+                "type": "org.apache.nifi.processors.kafka.pubsub.ConsumeKafka_2_6",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-kafka-2-6-nar",
+                    "version": "1.25.0"
+                },
+                "properties": {
+                    "bootstrap.servers": "kafka:29092",
+                    "topic": "kitchen-orders-raw",
+                    "topic_type": "names",
+                    "group.id": "nifi-kitchen-etl",
+                    "auto.offset.reset": "earliest",
+                    "security.protocol": "PLAINTEXT",
+                    "sasl.mechanism": "GSSAPI",
+                    "sasl.token.auth": "false",
+                    "Commit Offsets": "true",
+                    "honor-transactions": "true",
+                    "max.poll.records": "10000",
+                    "max-uncommit-offset-wait": "1 secs",
+                    "Communications Timeout": "60 secs",
+                    "separate-by-key": "false",
+                    "key-attribute-encoding": "utf-8",
+                    "message-header-encoding": "UTF-8"
+                },
+                "propertyDescriptors": {
+                    "bootstrap.servers": {
+                        "name": "bootstrap.servers",
+                        "displayName": "bootstrap.servers",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "topic": {
+                        "name": "topic",
+                        "displayName": "topic",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "topic_type": {
+                        "name": "topic_type",
+                        "displayName": "topic_type",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "group.id": {
+                        "name": "group.id",
+                        "displayName": "group.id",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "auto.offset.reset": {
+                        "name": "auto.offset.reset",
+                        "displayName": "auto.offset.reset",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "security.protocol": {
+                        "name": "security.protocol",
+                        "displayName": "security.protocol",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "sasl.mechanism": {
+                        "name": "sasl.mechanism",
+                        "displayName": "sasl.mechanism",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "sasl.token.auth": {
+                        "name": "sasl.token.auth",
+                        "displayName": "sasl.token.auth",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "Commit Offsets": {
+                        "name": "Commit Offsets",
+                        "displayName": "Commit Offsets",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "honor-transactions": {
+                        "name": "honor-transactions",
+                        "displayName": "honor-transactions",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "max.poll.records": {
+                        "name": "max.poll.records",
+                        "displayName": "max.poll.records",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "max-uncommit-offset-wait": {
+                        "name": "max-uncommit-offset-wait",
+                        "displayName": "max-uncommit-offset-wait",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "Communications Timeout": {
+                        "name": "Communications Timeout",
+                        "displayName": "Communications Timeout",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "separate-by-key": {
+                        "name": "separate-by-key",
+                        "displayName": "separate-by-key",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "key-attribute-encoding": {
+                        "name": "key-attribute-encoding",
+                        "displayName": "key-attribute-encoding",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "message-header-encoding": {
+                        "name": "message-header-encoding",
+                        "displayName": "message-header-encoding",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    }
+                },
+                "style": {},
+                "schedulingPeriod": "0 sec",
+                "schedulingStrategy": "TIMER_DRIVEN",
+                "executionNode": "ALL",
+                "penaltyDuration": "30 sec",
+                "yieldDuration": "1 sec",
+                "bulletinLevel": "WARN",
+                "runDurationMillis": 0,
+                "concurrentlySchedulableTaskCount": 1,
+                "autoTerminatedRelationships": [],
+                "scheduledState": "ENABLED",
+                "retryCount": 10,
+                "retriedRelationships": [],
+                "backoffMechanism": "PENALIZE_FLOWFILE",
+                "maxBackoffPeriod": "10 mins",
+                "componentType": "PROCESSOR",
+                "groupIdentifier": "dba92861-ddff-3509-a3a1-6c47ec3d126e"
+            },
+            {
+                "identifier": "04cfc8e6-c459-312b-9b08-d332653442ce",
+                "instanceIdentifier": "93d396b1-36b0-54ea-bf60-18f829ae861a",
+                "name": "EvaluateJsonPath",
+                "comments": "",
+                "position": {
+                    "x": 320.0,
+                    "y": -216.0
+                },
+                "type": "org.apache.nifi.processors.standard.EvaluateJsonPath",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-standard-nar",
+                    "version": "1.25.0"
+                },
+                "properties": {
+                    "Destination": "flowfile-attribute",
+                    "Return Type": "auto-detect",
+                    "Path Not Found Behavior": "ignore",
+                    "Null Value Representation": "empty string",
+                    "Max String Length": "20 MB",
+                    "event_id": "$.event_id",
+                    "order_id": "$.order_id",
+                    "event_type": "$.event_type"
+                },
+                "propertyDescriptors": {
+                    "Destination": {
+                        "name": "Destination",
+                        "displayName": "Destination",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "Return Type": {
+                        "name": "Return Type",
+                        "displayName": "Return Type",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "Path Not Found Behavior": {
+                        "name": "Path Not Found Behavior",
+                        "displayName": "Path Not Found Behavior",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "Null Value Representation": {
+                        "name": "Null Value Representation",
+                        "displayName": "Null Value Representation",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "Max String Length": {
+                        "name": "Max String Length",
+                        "displayName": "Max String Length",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "event_id": {
+                        "name": "event_id",
+                        "displayName": "event_id",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "order_id": {
+                        "name": "order_id",
+                        "displayName": "order_id",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "event_type": {
+                        "name": "event_type",
+                        "displayName": "event_type",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    }
+                },
+                "style": {},
+                "schedulingPeriod": "0 sec",
+                "schedulingStrategy": "TIMER_DRIVEN",
+                "executionNode": "ALL",
+                "penaltyDuration": "30 sec",
+                "yieldDuration": "1 sec",
+                "bulletinLevel": "WARN",
+                "runDurationMillis": 0,
+                "concurrentlySchedulableTaskCount": 1,
+                "autoTerminatedRelationships": [
+                    "failure",
+                    "unmatched"
+                ],
+                "scheduledState": "ENABLED",
+                "retryCount": 10,
+                "retriedRelationships": [],
+                "backoffMechanism": "PENALIZE_FLOWFILE",
+                "maxBackoffPeriod": "10 mins",
+                "componentType": "PROCESSOR",
+                "groupIdentifier": "dba92861-ddff-3509-a3a1-6c47ec3d126e"
+            },
+            {
+                "identifier": "1c325b6c-1c40-3ec2-8eb0-58457762188d",
+                "instanceIdentifier": "221a04e1-1087-5884-88e0-981b55dfc02e",
+                "name": "UpdateAttribute",
+                "comments": "",
+                "position": {
+                    "x": 904.0,
+                    "y": -216.0
+                },
+                "type": "org.apache.nifi.processors.attributes.UpdateAttribute",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-update-attribute-nar",
+                    "version": "1.25.0"
+                },
+                "properties": {
+                    "Store State": "Do not store state",
+                    "canonical-value-lookup-cache-size": "100",
+                    "event_type_clean": "${event_type:trim():toLower()}",
+                    "etl.stage": "cleaned"
+                },
+                "propertyDescriptors": {
+                    "Store State": {
+                        "name": "Store State",
+                        "displayName": "Store State",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "canonical-value-lookup-cache-size": {
+                        "name": "canonical-value-lookup-cache-size",
+                        "displayName": "canonical-value-lookup-cache-size",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "event_type_clean": {
+                        "name": "event_type_clean",
+                        "displayName": "event_type_clean",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "etl.stage": {
+                        "name": "etl.stage",
+                        "displayName": "etl.stage",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    }
+                },
+                "style": {},
+                "schedulingPeriod": "0 sec",
+                "schedulingStrategy": "TIMER_DRIVEN",
+                "executionNode": "ALL",
+                "penaltyDuration": "30 sec",
+                "yieldDuration": "1 sec",
+                "bulletinLevel": "WARN",
+                "runDurationMillis": 25,
+                "concurrentlySchedulableTaskCount": 1,
+                "autoTerminatedRelationships": [],
+                "scheduledState": "ENABLED",
+                "retryCount": 10,
+                "retriedRelationships": [],
+                "backoffMechanism": "PENALIZE_FLOWFILE",
+                "maxBackoffPeriod": "10 mins",
+                "componentType": "PROCESSOR",
+                "groupIdentifier": "dba92861-ddff-3509-a3a1-6c47ec3d126e"
+            },
+            {
+                "identifier": "e9b2deec-312e-34e7-afaf-78633e9802b7",
+                "instanceIdentifier": "e9636d78-6be0-50a4-8336-bfd56bf44403",
+                "name": "RouteOnAttribute",
+                "comments": "",
+                "position": {
+                    "x": 904.0,
+                    "y": 48.0
+                },
+                "type": "org.apache.nifi.processors.standard.RouteOnAttribute",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-standard-nar",
+                    "version": "1.25.0"
+                },
+                "properties": {
+                    "Routing Strategy": "Route to Property name",
+                    "valid_event": "${event_id:isEmpty():not():and(${order_id:isEmpty():not()})}"
+                },
+                "propertyDescriptors": {
+                    "Routing Strategy": {
+                        "name": "Routing Strategy",
+                        "displayName": "Routing Strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "valid_event": {
+                        "name": "valid_event",
+                        "displayName": "valid_event",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    }
+                },
+                "style": {},
+                "schedulingPeriod": "0 sec",
+                "schedulingStrategy": "TIMER_DRIVEN",
+                "executionNode": "ALL",
+                "penaltyDuration": "30 sec",
+                "yieldDuration": "1 sec",
+                "bulletinLevel": "WARN",
+                "runDurationMillis": 25,
+                "concurrentlySchedulableTaskCount": 1,
+                "autoTerminatedRelationships": [
+                    "unmatched"
+                ],
+                "scheduledState": "ENABLED",
+                "retryCount": 10,
+                "retriedRelationships": [],
+                "backoffMechanism": "PENALIZE_FLOWFILE",
+                "maxBackoffPeriod": "10 mins",
+                "componentType": "PROCESSOR",
+                "groupIdentifier": "dba92861-ddff-3509-a3a1-6c47ec3d126e"
+            },
+            {
+                "identifier": "1f4108b3-3672-5ce2-9597-3fee25f7afbf",
+                "instanceIdentifier": "c2451fcc-6006-58db-aebd-3c8dfd6213a2",
+                "name": "ValidateRecord",
+                "comments": "",
+                "position": {
+                    "x": 904.0,
+                    "y": 300.0
+                },
+                "type": "org.apache.nifi.processors.standard.ValidateRecord",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-standard-nar",
+                    "version": "1.25.0"
+                },
+                "properties": {
+                    "record-reader": "25506ea8-09a5-32f4-a177-f6a03f5997de",
+                    "record-writer": "a1ff1e44-ed95-33ee-9550-b5acefccc6a6",
+                    "schema-access-strategy": "schema-text-property",
+                    "schema-text": "{\n  \"type\": \"record\",\n  \"name\": \"kitchen_order_event_record\",\n  \"fields\": [\n    {\n      \"name\": \"event_id\",\n      \"type\": \"string\"\n    },\n    {\n      \"name\": \"order_id\",\n      \"type\": \"string\"\n    },\n    {\n      \"name\": \"event_type\",\n      \"type\": \"string\"\n    },\n    {\n      \"name\": \"event_time\",\n      \"type\": \"string\"\n    },\n    {\n      \"name\": \"restaurant_id\",\n      \"type\": [\n        \"null\",\n        \"string\"\n      ]\n    },\n    {\n      \"name\": \"restaurant_name\",\n      \"type\": [\n        \"null\",\n        \"string\"\n      ]\n    },\n    {\n      \"name\": \"menu_category\",\n      \"type\": [\n        \"null\",\n        \"string\"\n      ]\n    },\n    {\n      \"name\": \"kitchen_station\",\n      \"type\": [\n        \"null\",\n        \"string\"\n      ]\n    },\n    {\n      \"name\": \"prep_started_at\",\n      \"type\": [\n        \"null\",\n        \"string\"\n      ]\n    },\n    {\n      \"name\": \"prep_completed_at\",\n      \"type\": [\n        \"null\",\n        \"string\"\n      ]\n    }\n  ]\n}",
+                    "allow-extra-fields": "true",
+                    "strict-typing": "false"
+                },
+                "propertyDescriptors": {
+                    "record-reader": {
+                        "name": "record-reader",
+                        "displayName": "record-reader",
+                        "identifiesControllerService": true,
+                        "sensitive": false
+                    },
+                    "record-writer": {
+                        "name": "record-writer",
+                        "displayName": "record-writer",
+                        "identifiesControllerService": true,
+                        "sensitive": false
+                    },
+                    "schema-access-strategy": {
+                        "name": "schema-access-strategy",
+                        "displayName": "schema-access-strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "schema-text": {
+                        "name": "schema-text",
+                        "displayName": "schema-text",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "allow-extra-fields": {
+                        "name": "allow-extra-fields",
+                        "displayName": "allow-extra-fields",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "strict-typing": {
+                        "name": "strict-typing",
+                        "displayName": "strict-typing",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    }
+                },
+                "style": {},
+                "schedulingPeriod": "0 sec",
+                "schedulingStrategy": "TIMER_DRIVEN",
+                "executionNode": "ALL",
+                "penaltyDuration": "30 sec",
+                "yieldDuration": "1 sec",
+                "bulletinLevel": "WARN",
+                "runDurationMillis": 0,
+                "concurrentlySchedulableTaskCount": 1,
+                "autoTerminatedRelationships": [
+                    "failure"
+                ],
+                "scheduledState": "ENABLED",
+                "retryCount": 10,
+                "retriedRelationships": [],
+                "backoffMechanism": "PENALIZE_FLOWFILE",
+                "maxBackoffPeriod": "10 mins",
+                "componentType": "PROCESSOR",
+                "groupIdentifier": "dba92861-ddff-3509-a3a1-6c47ec3d126e"
+            },
+            {
+                "identifier": "014323e3-711a-5bcc-bc6f-f39f7b3d32e4",
+                "instanceIdentifier": "c6d48c82-4d05-5a7a-b9a5-4e38ef78bcfd",
+                "name": "UpdateRecord",
+                "comments": "",
+                "position": {
+                    "x": 320.0,
+                    "y": 300.0
+                },
+                "type": "org.apache.nifi.processors.standard.UpdateRecord",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-standard-nar",
+                    "version": "1.25.0"
+                },
+                "properties": {
+                    "record-reader": "25506ea8-09a5-32f4-a177-f6a03f5997de",
+                    "record-writer": "a1ff1e44-ed95-33ee-9550-b5acefccc6a6",
+                    "replacement-value-strategy": "record-path-value",
+                    "/restaurant_name": "coalesce(/restaurant_name, 'unknown')",
+                    "/menu_category": "coalesce(/menu_category, 'unknown')",
+                    "/kitchen_station": "coalesce(/kitchen_station, 'unknown')",
+                    "/event_type": "toLowerCase(trim(/event_type))"
+                },
+                "propertyDescriptors": {
+                    "record-reader": {
+                        "name": "record-reader",
+                        "displayName": "record-reader",
+                        "identifiesControllerService": true,
+                        "sensitive": false
+                    },
+                    "record-writer": {
+                        "name": "record-writer",
+                        "displayName": "record-writer",
+                        "identifiesControllerService": true,
+                        "sensitive": false
+                    },
+                    "replacement-value-strategy": {
+                        "name": "replacement-value-strategy",
+                        "displayName": "replacement-value-strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "/restaurant_name": {
+                        "name": "/restaurant_name",
+                        "displayName": "/restaurant_name",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "/menu_category": {
+                        "name": "/menu_category",
+                        "displayName": "/menu_category",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "/kitchen_station": {
+                        "name": "/kitchen_station",
+                        "displayName": "/kitchen_station",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "/event_type": {
+                        "name": "/event_type",
+                        "displayName": "/event_type",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    }
+                },
+                "style": {},
+                "schedulingPeriod": "0 sec",
+                "schedulingStrategy": "TIMER_DRIVEN",
+                "executionNode": "ALL",
+                "penaltyDuration": "30 sec",
+                "yieldDuration": "1 sec",
+                "bulletinLevel": "WARN",
+                "runDurationMillis": 0,
+                "concurrentlySchedulableTaskCount": 1,
+                "autoTerminatedRelationships": [
+                    "failure"
+                ],
+                "scheduledState": "ENABLED",
+                "retryCount": 10,
+                "retriedRelationships": [],
+                "backoffMechanism": "PENALIZE_FLOWFILE",
+                "maxBackoffPeriod": "10 mins",
+                "componentType": "PROCESSOR",
+                "groupIdentifier": "dba92861-ddff-3509-a3a1-6c47ec3d126e"
+            },
+            {
+                "identifier": "3df70dc0-8329-340a-b2c1-ecc6236b4f53",
+                "instanceIdentifier": "6063fc4c-b7ee-5a00-ac3f-1bb19f0493bb",
+                "name": "QueryRecord",
+                "comments": "",
+                "position": {
+                    "x": -264.0,
+                    "y": 300.0
+                },
+                "type": "org.apache.nifi.processors.standard.QueryRecord",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-standard-nar",
+                    "version": "1.25.0"
+                },
+                "properties": {
+                    "record-reader": "25506ea8-09a5-32f4-a177-f6a03f5997de",
+                    "record-writer": "a1ff1e44-ed95-33ee-9550-b5acefccc6a6",
+                    "include-zero-record-flowfiles": "true",
+                    "cache-schema": "true",
+                    "dbf-default-precision": "10",
+                    "dbf-default-scale": "0",
+                    "clean_records": "SELECT\n  event_id,\n  order_id,\n  event_type,\n  event_time,\n  restaurant_id,\n  restaurant_name,\n  menu_category,\n  kitchen_station,\n  prep_started_at,\n  prep_completed_at\nFROM FLOWFILE"
+                },
+                "propertyDescriptors": {
+                    "record-reader": {
+                        "name": "record-reader",
+                        "displayName": "record-reader",
+                        "identifiesControllerService": true,
+                        "sensitive": false
+                    },
+                    "record-writer": {
+                        "name": "record-writer",
+                        "displayName": "record-writer",
+                        "identifiesControllerService": true,
+                        "sensitive": false
+                    },
+                    "include-zero-record-flowfiles": {
+                        "name": "include-zero-record-flowfiles",
+                        "displayName": "include-zero-record-flowfiles",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "cache-schema": {
+                        "name": "cache-schema",
+                        "displayName": "cache-schema",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "dbf-default-precision": {
+                        "name": "dbf-default-precision",
+                        "displayName": "dbf-default-precision",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "dbf-default-scale": {
+                        "name": "dbf-default-scale",
+                        "displayName": "dbf-default-scale",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "clean_records": {
+                        "name": "clean_records",
+                        "displayName": "clean_records",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    }
+                },
+                "style": {},
+                "schedulingPeriod": "0 sec",
+                "schedulingStrategy": "TIMER_DRIVEN",
+                "executionNode": "ALL",
+                "penaltyDuration": "30 sec",
+                "yieldDuration": "1 sec",
+                "bulletinLevel": "WARN",
+                "runDurationMillis": 0,
+                "concurrentlySchedulableTaskCount": 1,
+                "autoTerminatedRelationships": [
+                    "original",
+                    "failure"
+                ],
+                "scheduledState": "ENABLED",
+                "retryCount": 10,
+                "retriedRelationships": [],
+                "backoffMechanism": "PENALIZE_FLOWFILE",
+                "maxBackoffPeriod": "10 mins",
+                "componentType": "PROCESSOR",
+                "groupIdentifier": "dba92861-ddff-3509-a3a1-6c47ec3d126e"
+            },
+            {
+                "identifier": "dabc3d8c-ef29-5534-bcc6-784acdf3617b",
+                "instanceIdentifier": "08fe796d-8da4-538c-9393-4e90a35eb38c",
+                "name": "PublishKafka_clean",
+                "comments": "",
+                "position": {
+                    "x": -264.0,
+                    "y": 560.0
+                },
+                "type": "org.apache.nifi.processors.kafka.pubsub.PublishKafka_2_6",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-kafka-2-6-nar",
+                    "version": "1.25.0"
+                },
+                "properties": {
+                    "bootstrap.servers": "kafka:29092",
+                    "topic": "kitchen-orders-clean",
+                    "security.protocol": "PLAINTEXT",
+                    "sasl.mechanism": "GSSAPI",
+                    "sasl.token.auth": "false",
+                    "use-transactions": "false",
+                    "acks": "all",
+                    "compression.type": "none",
+                    "max.block.ms": "10 sec",
+                    "ack.wait.time": "10 secs",
+                    "max.request.size": "1 MB",
+                    "Failure Strategy": "Route to Failure",
+                    "partitioner.class": "org.apache.kafka.clients.producer.internals.DefaultPartitioner",
+                    "key-attribute-encoding": "utf-8",
+                    "message-header-encoding": "UTF-8"
+                },
+                "propertyDescriptors": {
+                    "bootstrap.servers": {
+                        "name": "bootstrap.servers",
+                        "displayName": "bootstrap.servers",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "topic": {
+                        "name": "topic",
+                        "displayName": "topic",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "security.protocol": {
+                        "name": "security.protocol",
+                        "displayName": "security.protocol",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "sasl.mechanism": {
+                        "name": "sasl.mechanism",
+                        "displayName": "sasl.mechanism",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "sasl.token.auth": {
+                        "name": "sasl.token.auth",
+                        "displayName": "sasl.token.auth",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "use-transactions": {
+                        "name": "use-transactions",
+                        "displayName": "use-transactions",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "acks": {
+                        "name": "acks",
+                        "displayName": "acks",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "compression.type": {
+                        "name": "compression.type",
+                        "displayName": "compression.type",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "max.block.ms": {
+                        "name": "max.block.ms",
+                        "displayName": "max.block.ms",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "ack.wait.time": {
+                        "name": "ack.wait.time",
+                        "displayName": "ack.wait.time",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "max.request.size": {
+                        "name": "max.request.size",
+                        "displayName": "max.request.size",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "Failure Strategy": {
+                        "name": "Failure Strategy",
+                        "displayName": "Failure Strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "partitioner.class": {
+                        "name": "partitioner.class",
+                        "displayName": "partitioner.class",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "key-attribute-encoding": {
+                        "name": "key-attribute-encoding",
+                        "displayName": "key-attribute-encoding",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "message-header-encoding": {
+                        "name": "message-header-encoding",
+                        "displayName": "message-header-encoding",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    }
+                },
+                "style": {},
+                "schedulingPeriod": "0 sec",
+                "schedulingStrategy": "TIMER_DRIVEN",
+                "executionNode": "ALL",
+                "penaltyDuration": "30 sec",
+                "yieldDuration": "1 sec",
+                "bulletinLevel": "WARN",
+                "runDurationMillis": 0,
+                "concurrentlySchedulableTaskCount": 1,
+                "autoTerminatedRelationships": [
+                    "success",
+                    "failure"
+                ],
+                "scheduledState": "ENABLED",
+                "retryCount": 10,
+                "retriedRelationships": [],
+                "backoffMechanism": "PENALIZE_FLOWFILE",
+                "maxBackoffPeriod": "10 mins",
+                "componentType": "PROCESSOR",
+                "groupIdentifier": "dba92861-ddff-3509-a3a1-6c47ec3d126e"
+            },
+            {
+                "identifier": "bc8436b2-a0f0-59d7-bb19-b05992cf9401",
+                "instanceIdentifier": "7f3be74f-68e7-5253-9e6c-ba98824d078e",
+                "name": "PublishKafka_invalid",
+                "comments": "",
+                "position": {
+                    "x": 904.0,
+                    "y": 560.0
+                },
+                "type": "org.apache.nifi.processors.kafka.pubsub.PublishKafka_2_6",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-kafka-2-6-nar",
+                    "version": "1.25.0"
+                },
+                "properties": {
+                    "bootstrap.servers": "kafka:29092",
+                    "topic": "kitchen-orders-invalid",
+                    "security.protocol": "PLAINTEXT",
+                    "sasl.mechanism": "GSSAPI",
+                    "sasl.token.auth": "false",
+                    "use-transactions": "false",
+                    "acks": "all",
+                    "compression.type": "none",
+                    "max.block.ms": "10 sec",
+                    "ack.wait.time": "10 secs",
+                    "max.request.size": "1 MB",
+                    "Failure Strategy": "Route to Failure",
+                    "partitioner.class": "org.apache.kafka.clients.producer.internals.DefaultPartitioner",
+                    "key-attribute-encoding": "utf-8",
+                    "message-header-encoding": "UTF-8"
+                },
+                "propertyDescriptors": {
+                    "bootstrap.servers": {
+                        "name": "bootstrap.servers",
+                        "displayName": "bootstrap.servers",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "topic": {
+                        "name": "topic",
+                        "displayName": "topic",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "security.protocol": {
+                        "name": "security.protocol",
+                        "displayName": "security.protocol",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "sasl.mechanism": {
+                        "name": "sasl.mechanism",
+                        "displayName": "sasl.mechanism",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "sasl.token.auth": {
+                        "name": "sasl.token.auth",
+                        "displayName": "sasl.token.auth",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "use-transactions": {
+                        "name": "use-transactions",
+                        "displayName": "use-transactions",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "acks": {
+                        "name": "acks",
+                        "displayName": "acks",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "compression.type": {
+                        "name": "compression.type",
+                        "displayName": "compression.type",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "max.block.ms": {
+                        "name": "max.block.ms",
+                        "displayName": "max.block.ms",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "ack.wait.time": {
+                        "name": "ack.wait.time",
+                        "displayName": "ack.wait.time",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "max.request.size": {
+                        "name": "max.request.size",
+                        "displayName": "max.request.size",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "Failure Strategy": {
+                        "name": "Failure Strategy",
+                        "displayName": "Failure Strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "partitioner.class": {
+                        "name": "partitioner.class",
+                        "displayName": "partitioner.class",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "key-attribute-encoding": {
+                        "name": "key-attribute-encoding",
+                        "displayName": "key-attribute-encoding",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "message-header-encoding": {
+                        "name": "message-header-encoding",
+                        "displayName": "message-header-encoding",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    }
+                },
+                "style": {},
+                "schedulingPeriod": "0 sec",
+                "schedulingStrategy": "TIMER_DRIVEN",
+                "executionNode": "ALL",
+                "penaltyDuration": "30 sec",
+                "yieldDuration": "1 sec",
+                "bulletinLevel": "WARN",
+                "runDurationMillis": 0,
+                "concurrentlySchedulableTaskCount": 1,
+                "autoTerminatedRelationships": [
+                    "success",
+                    "failure"
+                ],
+                "scheduledState": "ENABLED",
+                "retryCount": 10,
+                "retriedRelationships": [],
+                "backoffMechanism": "PENALIZE_FLOWFILE",
+                "maxBackoffPeriod": "10 mins",
+                "componentType": "PROCESSOR",
+                "groupIdentifier": "dba92861-ddff-3509-a3a1-6c47ec3d126e"
+            }
+        ],
+        "inputPorts": [],
+        "outputPorts": [],
+        "connections": [
+            {
+                "identifier": "83ab389b-626a-54bd-891c-04bf2648afa2",
+                "instanceIdentifier": "3626bab4-d9ba-5e00-9412-4b42bdac228a",
+                "name": "",
+                "source": {
+                    "id": "55122e91-f00b-3cf9-8953-4eb14eddb5e3",
+                    "type": "PROCESSOR",
+                    "groupId": "dba92861-ddff-3509-a3a1-6c47ec3d126e",
+                    "name": "ConsumeKafka_2_6",
+                    "comments": "",
+                    "instanceIdentifier": "8fadb21d-4a1d-5297-9449-6843eaee4856"
+                },
+                "destination": {
+                    "id": "04cfc8e6-c459-312b-9b08-d332653442ce",
+                    "type": "PROCESSOR",
+                    "groupId": "dba92861-ddff-3509-a3a1-6c47ec3d126e",
+                    "name": "EvaluateJsonPath",
+                    "comments": "",
+                    "instanceIdentifier": "93d396b1-36b0-54ea-bf60-18f829ae861a"
+                },
+                "labelIndex": 1,
+                "zIndex": 0,
+                "selectedRelationships": [
+                    "success"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "dba92861-ddff-3509-a3a1-6c47ec3d126e"
+            },
+            {
+                "identifier": "c46d8be0-bdef-540a-a750-5b06ced5487a",
+                "instanceIdentifier": "b343683c-ebc9-5498-8880-cd584b1f5306",
+                "name": "",
+                "source": {
+                    "id": "04cfc8e6-c459-312b-9b08-d332653442ce",
+                    "type": "PROCESSOR",
+                    "groupId": "dba92861-ddff-3509-a3a1-6c47ec3d126e",
+                    "name": "EvaluateJsonPath",
+                    "comments": "",
+                    "instanceIdentifier": "93d396b1-36b0-54ea-bf60-18f829ae861a"
+                },
+                "destination": {
+                    "id": "1c325b6c-1c40-3ec2-8eb0-58457762188d",
+                    "type": "PROCESSOR",
+                    "groupId": "dba92861-ddff-3509-a3a1-6c47ec3d126e",
+                    "name": "UpdateAttribute",
+                    "comments": "",
+                    "instanceIdentifier": "221a04e1-1087-5884-88e0-981b55dfc02e"
+                },
+                "labelIndex": 1,
+                "zIndex": 0,
+                "selectedRelationships": [
+                    "matched"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "dba92861-ddff-3509-a3a1-6c47ec3d126e"
+            },
+            {
+                "identifier": "cb522676-9d3e-5a6f-9955-26700dc637ff",
+                "instanceIdentifier": "435d401a-4537-5a7f-bc6b-f9b6220c44b8",
+                "name": "",
+                "source": {
+                    "id": "1c325b6c-1c40-3ec2-8eb0-58457762188d",
+                    "type": "PROCESSOR",
+                    "groupId": "dba92861-ddff-3509-a3a1-6c47ec3d126e",
+                    "name": "UpdateAttribute",
+                    "comments": "",
+                    "instanceIdentifier": "221a04e1-1087-5884-88e0-981b55dfc02e"
+                },
+                "destination": {
+                    "id": "e9b2deec-312e-34e7-afaf-78633e9802b7",
+                    "type": "PROCESSOR",
+                    "groupId": "dba92861-ddff-3509-a3a1-6c47ec3d126e",
+                    "name": "RouteOnAttribute",
+                    "comments": "",
+                    "instanceIdentifier": "e9636d78-6be0-50a4-8336-bfd56bf44403"
+                },
+                "labelIndex": 1,
+                "zIndex": 0,
+                "selectedRelationships": [
+                    "success"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "dba92861-ddff-3509-a3a1-6c47ec3d126e"
+            },
+            {
+                "identifier": "a8507d51-d441-5d49-a11f-5e1b9b70bfca",
+                "instanceIdentifier": "6cdee08f-4bdb-50ea-8bcb-89a465bb826c",
+                "name": "",
+                "source": {
+                    "id": "e9b2deec-312e-34e7-afaf-78633e9802b7",
+                    "type": "PROCESSOR",
+                    "groupId": "dba92861-ddff-3509-a3a1-6c47ec3d126e",
+                    "name": "RouteOnAttribute",
+                    "comments": "",
+                    "instanceIdentifier": "e9636d78-6be0-50a4-8336-bfd56bf44403"
+                },
+                "destination": {
+                    "id": "1f4108b3-3672-5ce2-9597-3fee25f7afbf",
+                    "type": "PROCESSOR",
+                    "groupId": "dba92861-ddff-3509-a3a1-6c47ec3d126e",
+                    "name": "ValidateRecord",
+                    "comments": "",
+                    "instanceIdentifier": "c2451fcc-6006-58db-aebd-3c8dfd6213a2"
+                },
+                "labelIndex": 1,
+                "zIndex": 0,
+                "selectedRelationships": [
+                    "valid_event"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "dba92861-ddff-3509-a3a1-6c47ec3d126e"
+            },
+            {
+                "identifier": "c88c5ebd-4104-5f07-9e56-b6a0db7b630b",
+                "instanceIdentifier": "89bc6d33-e926-5aa1-9590-066aeaca931b",
+                "name": "",
+                "source": {
+                    "id": "1f4108b3-3672-5ce2-9597-3fee25f7afbf",
+                    "type": "PROCESSOR",
+                    "groupId": "dba92861-ddff-3509-a3a1-6c47ec3d126e",
+                    "name": "ValidateRecord",
+                    "comments": "",
+                    "instanceIdentifier": "c2451fcc-6006-58db-aebd-3c8dfd6213a2"
+                },
+                "destination": {
+                    "id": "014323e3-711a-5bcc-bc6f-f39f7b3d32e4",
+                    "type": "PROCESSOR",
+                    "groupId": "dba92861-ddff-3509-a3a1-6c47ec3d126e",
+                    "name": "UpdateRecord",
+                    "comments": "",
+                    "instanceIdentifier": "c6d48c82-4d05-5a7a-b9a5-4e38ef78bcfd"
+                },
+                "labelIndex": 1,
+                "zIndex": 0,
+                "selectedRelationships": [
+                    "valid"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "dba92861-ddff-3509-a3a1-6c47ec3d126e"
+            },
+            {
+                "identifier": "d11057ce-ce35-5a5f-84a9-6fedbd22f961",
+                "instanceIdentifier": "c4b51ee0-69ed-5b8a-a6f2-5fbc7378bb2e",
+                "name": "",
+                "source": {
+                    "id": "1f4108b3-3672-5ce2-9597-3fee25f7afbf",
+                    "type": "PROCESSOR",
+                    "groupId": "dba92861-ddff-3509-a3a1-6c47ec3d126e",
+                    "name": "ValidateRecord",
+                    "comments": "",
+                    "instanceIdentifier": "c2451fcc-6006-58db-aebd-3c8dfd6213a2"
+                },
+                "destination": {
+                    "id": "bc8436b2-a0f0-59d7-bb19-b05992cf9401",
+                    "type": "PROCESSOR",
+                    "groupId": "dba92861-ddff-3509-a3a1-6c47ec3d126e",
+                    "name": "PublishKafka_invalid",
+                    "comments": "",
+                    "instanceIdentifier": "7f3be74f-68e7-5253-9e6c-ba98824d078e"
+                },
+                "labelIndex": 1,
+                "zIndex": 0,
+                "selectedRelationships": [
+                    "invalid"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "dba92861-ddff-3509-a3a1-6c47ec3d126e"
+            },
+            {
+                "identifier": "de4ce594-d789-5432-a137-0653d17be91f",
+                "instanceIdentifier": "95e268c5-1287-585c-b66f-8fe9b3da97bb",
+                "name": "",
+                "source": {
+                    "id": "014323e3-711a-5bcc-bc6f-f39f7b3d32e4",
+                    "type": "PROCESSOR",
+                    "groupId": "dba92861-ddff-3509-a3a1-6c47ec3d126e",
+                    "name": "UpdateRecord",
+                    "comments": "",
+                    "instanceIdentifier": "c6d48c82-4d05-5a7a-b9a5-4e38ef78bcfd"
+                },
+                "destination": {
+                    "id": "3df70dc0-8329-340a-b2c1-ecc6236b4f53",
+                    "type": "PROCESSOR",
+                    "groupId": "dba92861-ddff-3509-a3a1-6c47ec3d126e",
+                    "name": "QueryRecord",
+                    "comments": "",
+                    "instanceIdentifier": "6063fc4c-b7ee-5a00-ac3f-1bb19f0493bb"
+                },
+                "labelIndex": 1,
+                "zIndex": 0,
+                "selectedRelationships": [
+                    "success"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "dba92861-ddff-3509-a3a1-6c47ec3d126e"
+            },
+            {
+                "identifier": "219782ae-959b-5337-80a8-2dea5269ef65",
+                "instanceIdentifier": "424b77d2-eed3-5772-95a0-1cdf18a5fc59",
+                "name": "",
+                "source": {
+                    "id": "3df70dc0-8329-340a-b2c1-ecc6236b4f53",
+                    "type": "PROCESSOR",
+                    "groupId": "dba92861-ddff-3509-a3a1-6c47ec3d126e",
+                    "name": "QueryRecord",
+                    "comments": "",
+                    "instanceIdentifier": "6063fc4c-b7ee-5a00-ac3f-1bb19f0493bb"
+                },
+                "destination": {
+                    "id": "dabc3d8c-ef29-5534-bcc6-784acdf3617b",
+                    "type": "PROCESSOR",
+                    "groupId": "dba92861-ddff-3509-a3a1-6c47ec3d126e",
+                    "name": "PublishKafka_clean",
+                    "comments": "",
+                    "instanceIdentifier": "08fe796d-8da4-538c-9393-4e90a35eb38c"
+                },
+                "labelIndex": 1,
+                "zIndex": 0,
+                "selectedRelationships": [
+                    "clean_records"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "dba92861-ddff-3509-a3a1-6c47ec3d126e"
+            }
+        ],
+        "labels": [],
+        "funnels": [],
+        "controllerServices": [
+            {
+                "identifier": "a1ff1e44-ed95-33ee-9550-b5acefccc6a6",
+                "instanceIdentifier": "17224c0c-f8fe-57dc-8aee-627cf2e8439f",
+                "name": "JsonRecordSetWriter",
+                "comments": "",
+                "type": "org.apache.nifi.json.JsonRecordSetWriter",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-record-serialization-services-nar",
+                    "version": "1.25.0"
+                },
+                "properties": {
+                    "schema-access-strategy": "inherit-record-schema",
+                    "Schema Write Strategy": "no-schema",
+                    "Pretty Print JSON": "false",
+                    "suppress-nulls": "never-suppress",
+                    "output-grouping": "output-oneline",
+                    "compression-format": "none"
+                },
+                "propertyDescriptors": {
+                    "schema-access-strategy": {
+                        "name": "schema-access-strategy",
+                        "displayName": "schema-access-strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "Schema Write Strategy": {
+                        "name": "Schema Write Strategy",
+                        "displayName": "Schema Write Strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "Pretty Print JSON": {
+                        "name": "Pretty Print JSON",
+                        "displayName": "Pretty Print JSON",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "suppress-nulls": {
+                        "name": "suppress-nulls",
+                        "displayName": "suppress-nulls",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "output-grouping": {
+                        "name": "output-grouping",
+                        "displayName": "output-grouping",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "compression-format": {
+                        "name": "compression-format",
+                        "displayName": "compression-format",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    }
+                },
+                "controllerServiceApis": [
+                    {
+                        "type": "org.apache.nifi.serialization.RecordSetWriterFactory",
+                        "bundle": {
+                            "group": "org.apache.nifi",
+                            "artifact": "nifi-standard-services-api-nar",
+                            "version": "1.25.0"
+                        }
+                    }
+                ],
+                "scheduledState": "DISABLED",
+                "bulletinLevel": "WARN",
+                "componentType": "CONTROLLER_SERVICE",
+                "groupIdentifier": "dba92861-ddff-3509-a3a1-6c47ec3d126e"
+            },
+            {
+                "identifier": "25506ea8-09a5-32f4-a177-f6a03f5997de",
+                "instanceIdentifier": "d1b4216e-900a-5ee9-9135-08428c7270b7",
+                "name": "JsonTreeReader",
+                "comments": "",
+                "type": "org.apache.nifi.json.JsonTreeReader",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-record-serialization-services-nar",
+                    "version": "1.25.0"
+                },
+                "properties": {
+                    "schema-access-strategy": "schema-text-property",
+                    "schema-text": "{\n  \"type\": \"record\",\n  \"name\": \"kitchen_order_event_record\",\n  \"fields\": [\n    {\n      \"name\": \"event_id\",\n      \"type\": [\n        \"null\",\n        \"string\"\n      ]\n    },\n    {\n      \"name\": \"order_id\",\n      \"type\": [\n        \"null\",\n        \"string\"\n      ]\n    },\n    {\n      \"name\": \"event_type\",\n      \"type\": [\n        \"null\",\n        \"string\"\n      ]\n    },\n    {\n      \"name\": \"event_time\",\n      \"type\": [\n        \"null\",\n        \"string\"\n      ]\n    },\n    {\n      \"name\": \"restaurant_id\",\n      \"type\": [\n        \"null\",\n        \"string\"\n      ]\n    },\n    {\n      \"name\": \"restaurant_name\",\n      \"type\": [\n        \"null\",\n        \"string\"\n      ]\n    },\n    {\n      \"name\": \"menu_category\",\n      \"type\": [\n        \"null\",\n        \"string\"\n      ]\n    },\n    {\n      \"name\": \"kitchen_station\",\n      \"type\": [\n        \"null\",\n        \"string\"\n      ]\n    },\n    {\n      \"name\": \"prep_started_at\",\n      \"type\": [\n        \"null\",\n        \"string\"\n      ]\n    },\n    {\n      \"name\": \"prep_completed_at\",\n      \"type\": [\n        \"null\",\n        \"string\"\n      ]\n    }\n  ]\n}",
+                    "starting-field-strategy": "ROOT_NODE",
+                    "schema-application-strategy": "SELECTED_PART",
+                    "Max String Length": "20 MB",
+                    "Allow Comments": "false"
+                },
+                "propertyDescriptors": {
+                    "schema-access-strategy": {
+                        "name": "schema-access-strategy",
+                        "displayName": "schema-access-strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "schema-text": {
+                        "name": "schema-text",
+                        "displayName": "schema-text",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "starting-field-strategy": {
+                        "name": "starting-field-strategy",
+                        "displayName": "starting-field-strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "schema-application-strategy": {
+                        "name": "schema-application-strategy",
+                        "displayName": "schema-application-strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "Max String Length": {
+                        "name": "Max String Length",
+                        "displayName": "Max String Length",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    },
+                    "Allow Comments": {
+                        "name": "Allow Comments",
+                        "displayName": "Allow Comments",
+                        "identifiesControllerService": false,
+                        "sensitive": false
+                    }
+                },
+                "controllerServiceApis": [
+                    {
+                        "type": "org.apache.nifi.serialization.RecordReaderFactory",
+                        "bundle": {
+                            "group": "org.apache.nifi",
+                            "artifact": "nifi-standard-services-api-nar",
+                            "version": "1.25.0"
+                        }
+                    }
+                ],
+                "scheduledState": "DISABLED",
+                "bulletinLevel": "WARN",
+                "componentType": "CONTROLLER_SERVICE",
+                "groupIdentifier": "dba92861-ddff-3509-a3a1-6c47ec3d126e"
+            }
+        ],
+        "variables": {},
+        "defaultFlowFileExpiration": "0 sec",
+        "defaultBackPressureObjectThreshold": 10000,
+        "defaultBackPressureDataSizeThreshold": "1 GB",
+        "componentType": "PROCESS_GROUP",
+        "flowFileConcurrency": "UNBOUNDED",
+        "flowFileOutboundPolicy": "STREAM_WHEN_AVAILABLE"
+    },
+    "externalControllerServices": {},
+    "parameterContexts": {},
+    "flowEncodingVersion": "1.0",
+    "parameterProviders": {},
+    "latest": false
+}
